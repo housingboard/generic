@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Census 2027 Sheets</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 440px;
+            text-align: center;
+        }
+        h2 {
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        .file-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .file-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 12px;
+            word-break: break-all;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            box-sizing: border-box;
+            transition: background-color 0.2s;
+        }
+        .btn:hover {
+            background-color: #0056b3;
+        }
+        .btn-green {
+            background-color: #28a745;
+        }
+        .btn-green:hover {
+            background-color: #218838;
+        }
+        #status {
+            margin-top: 15px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Census 2027 Sheets</h2>
+
+    <!-- Button 1 -->
+    <div class="file-card">
+        <div class="file-name">census2027sheet_u4_right_staple.pdf</div>
+        <button class="btn" onclick="downloadFile(FILE_1, 'census2027sheet_u4_right_staple.pdf')">
+            Download U4 Right Staple PDF
+        </button>
+    </div>
+
+    <!-- Button 2 -->
+    <div class="file-card">
+        <div class="file-name">census2027sheet_u8_middle_staple.pdf</div>
+        <button class="btn btn-green" onclick="downloadFile(FILE_2, 'census2027sheet_u8_middle_staple.pdf')">
+            Download U8 Middle Staple PDF
+        </button>
+    </div>
+
+    <div id="status"></div>
+</div>
+
+<script>
+    const FILE_1 = "https://github.com";
+    const FILE_2 = "https://github.com";
+
+    async function downloadFile(url, filename) {
+        const status = document.getElementById('status');
+        status.style.color = "#007bff";
+        status.textContent = `Starting download for ${filename}...`;
+
+        try {
+            const response = await fetch(url);
+            if (!response.ok) throw new Error('Network error');
+            
+            const blob = await response.blob();
+            const blobUrl = window.URL.createObjectURL(blob);
+            
+            const link = document.createElement('a');
+            link.href = blobUrl;
+            link.download = filename;
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            window.URL.revokeObjectURL(blobUrl);
+            status.style.color = "#28a745";
+            status.textContent = `Downloaded ${filename}!`;
+        } catch (error) {
+            // Direct link fallback if CORS blocks fetch
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            status.style.color = "#28a745";
+            status.textContent = `Download started for ${filename}!`;
+        }
+    }
+</script>
+
+</body>
+</html>
